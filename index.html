@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Социальная сеть</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #1c1e21;
+        }
+
+        /* Login Page */
+        .login-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 8px 16px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        .login-form h2 {
+            margin-top: 0;
+        }
+        .login-form input {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #dddfe2;
+            font-size: 16px;
+        }
+        .login-form button {
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            background-color: #1877f2;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .login-form button:hover {
+            background-color: #166fe5;
+        }
+
+        /* Main App Layout */
+        .app-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: none; /* Hidden by default */
+        }
+
+        .header {
+            background-color: #fff;
+            padding: 0 20px;
+            border-bottom: 1px solid #dddfe2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1877f2;
+        }
+
+        .profile-menu {
+            position: relative;
+        }
+
+        .profile-menu-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+            width: 200px;
+        }
+        
+        .profile-dropdown a {
+            display: block;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: #1c1e21;
+        }
+        .profile-dropdown a:hover {
+            background-color: #f0f2f5;
+        }
+
+        .main-layout {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            width: 200px;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 10px 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            align-self: flex-start; /* sticky sidebar */
+            position: sticky;
+            top: 80px;
+        }
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-nav a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #1c1e21;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-nav a.active, .sidebar-nav a:hover {
+            background-color: #f0f2f5;
+            color: #1877f2;
+            border-left-color: #1877f2;
+        }
+
+        .content {
+            flex: 1;
+        }
+        .page {
+            display: none;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .page.active {
+            display: block;
+        }
+        .page h2 {
+            margin-top: 0;
+            font-size: 24px;
+            border-bottom: 1px solid #dddfe2;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #606770;
+            font-size: 14px;
+        }
+
+        /* Profile Page */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .profile-info h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .profile-info p {
+            margin: 5px 0;
+            color: #606770;
+        }
+
+        /* Generic List */
+        .item-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .item-list-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #dddfe2;
+        }
+        .item-list-item:last-child {
+            border-bottom: none;
+        }
+        .item-list-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        .item-list-item-info h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+        .item-list-item-info p {
+            margin: 0;
+            color: #606770;
+            font-size: 14px;
+        }
+        .item-list-item button {
+             margin-left: auto;
+             padding: 8px 12px;
+             border: none;
+             border-radius: 6px;
+             background-color: #e4e6eb;
+             font-weight: 600;
+             cursor: pointer;
+        }
+         .item-list-item button:hover {
+             background-color: #d8dbdf;
+         }
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="login-page">
+        <div class="login-form">
+            <h2>Вход в соцсеть</h2>
+            <input type="text" placeholder="Email или телефон">
+            <input type="password" placeholder="Пароль">
+            <button id="login-button">Войти</button>
+        </div>
+    </div>
+    
+    <div id="app" class="app-container">
+        <header class="header">
+            <div class="header-logo">Social</div>
+            <div class="profile-menu">
+                <img src="https://i.pravatar.cc/40?u=a042581f4e29026704d" alt="Profile" class="profile-menu-icon" id="profile-menu-icon">
+                <div class="profile-dropdown" id="profile-dropdown">
+                    <a href="#profile" class="nav-link">Профиль</a>
+                    <a href="#settings" class="nav-link">Настройки</a>
+                    <a href="#" id="logout-button">Выход</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li><a href="#profile" class="nav-link">Профиль</a></li>
+                        <li><a href="#messages" class="nav-link">Сообщения</a></li>
+                        <li><a href="#users" class="nav-link">Пользователи</a></li>
+                        <li><a href="#news" class="nav-link">Новости</a></li>
+                        <li><a href="#music" class="nav-link">Музыка</a></li>
+                        <li><a href="#settings" class="nav-link">Настройки</a></li>
+                        <li><a href="#friends" class="nav-link">Друзья</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <!-- Profile Page -->
+                <div id="profile" class="page">
+                    <h2>Профиль</h2>
+                    <div class="profile-header">
+                        <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Avatar" class="profile-avatar">
+                        <div class="profile-info">
+                            <h1>Артур Пирожков</h1>
+                            <p>Онлайн</p>
+                            <p>г. Москва</p>
+                        </div>
+                    </div>
+                     <div>
+                        <h3>О себе:</h3>
+                        <p>Просто хороший человек.</p>
+                    </div>
+                </div>
+
+                <!-- Messages Page -->
+                <div id="messages" class="page">
+                    <h2>Сообщения</h2>
+                     <ul class="item-list">
+                        <li class="item-list-item">
+                            <img src="https://i.pravatar.cc/50?u=a042581f4e29026704a" alt="Avatar">
+                            <div class="item-list-item-info">
+                                <h4>Андрей</h4>
+                                <p>Привет! Как дела?</p>
+                            </div>
+                        </li>
+                        <li class="item-list-item">
+                            <img src="https://i.pravatar.cc/50?u=a042581f4e29026704b" alt="Avatar">
+                            <div class="item-list-item-info">
+                                <h4>Мария</h4>
+                                <p>Встречаемся завтра в 6.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Users Page -->
+                <div id="users" class="page">
+                    <h2>Пользователи</h2>
+                    <ul class="item-list">
+                        <li class="item-list-item">
+                            <img src="https://i.pravatar.cc/50?u=a042581f4e29026704c" alt="Avatar">
+                            <div class="item-list-item-info"><h4>Елена</h4></div>
+                            <button>Добавить в друзья</button>
+                        </li>
+                        <li class="item-list-item">
+                            <img src="https://i.pravatar.cc/50?u=a042581f4e29026704d" alt="Avatar">
+                             <div class="item-list-item-info"><h4>Иван</h4></div>
+                            <button>Добавить в друзья</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- News Page -->
+                <div id="news" class="page">
+                    <h2>Новости</h2>
+                     <p>Здесь будут новости.</p>
+                </div>
+
+                <!-- Music Page -->
+                <div id="music" class="page">
+                    <h2>Музыка</h2>
+                    <ul class="item-list">
+                        <li class="item-list-item">
+                            <div class="item-list-item-info">
+                                <h4>Название трека 1</h4>
+                                <p>Исполнитель 1</p>
+                            </div>
+                            <button>▶</button>
+                        </li>
+                         <li class="item-list-item">
+                            <div class="item-list-item-info">
+                                <h4>Название трека 2</h4>
+                                <p>Исполнитель 2</p>
+                            </div>
+                            <button>▶</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settings" class="page">
+                    <h2>Настройки</h2>
+                     <p>Здесь будут настройки.</p>
+                </div>
+
+                <!-- Friends Page -->
+                <div id="friends" class="page">
+                    <h2>Друзья</h2>
+                    <ul class="item-list">
+                        <li class="item-list-item">
+                            <img src="https://i.pravatar.cc/50?u=a042581f4e29026704e" alt="Avatar">
+                            <div class="item-list-item-info"><h4>Сергей</h4></div>
+                        </li>
+                         <li class="item-list-item">
+                            <img src="https://i.pravatar.cc/50?u=a042581f4e29026704f" alt="Avatar">
+                            <div class="item-list-item-info"><h4>Ольга</h4></div>
+                        </li>
+                    </ul>
+                </div>
+            </main>
+        </div>
+        <footer class="footer">
+            <p>Deevloper by levashofff</p>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginPage = document.getElementById('login-page');
+            const app = document.getElementById('app');
+            const loginButton = document.getElementById('login-button');
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            const profileMenuIcon = document.getElementById('profile-menu-icon');
+            const profileDropdown = document.getElementById('profile-dropdown');
+
+            // --- Login Logic ---
+            loginButton.addEventListener('click', function() {
+                loginPage.style.display = 'none';
+                app.style.display = 'block';
+                // Show the default page after login, e.g., profile
+                showPage('#profile');
+            });
+
+            // --- Navigation Logic ---
+            function showPage(hash) {
+                const targetHash = hash || '#profile'; // Default to profile page
+
+                pages.forEach(page => {
+                    if ('#' + page.id === targetHash) {
+                        page.classList.add('active');
+                    } else {
+                        page.classList.remove('active');
+                    }
+                });
+
+                document.querySelectorAll('.sidebar-nav a').forEach(link => {
+                    if (link.getAttribute('href') === targetHash) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // Close profile dropdown when a page is selected
+                profileDropdown.style.display = 'none';
+            }
+
+            // Show page on nav link click
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const hash = this.getAttribute('href');
+                    if (window.location.hash !== hash) {
+                        window.location.hash = hash;
+                    } else {
+                        // If hash is the same, manually trigger showPage 
+                        // as hashchange event won't fire
+                        showPage(hash);
+                    }
+                });
+            });
+
+            // Handle hash changes for back/forward browser buttons
+            window.addEventListener('hashchange', function() {
+                showPage(window.location.hash);
+            });
+            
+            // --- Profile Dropdown Logic ---
+            profileMenuIcon.addEventListener('click', function(e) {
+                e.stopPropagation();
+                profileDropdown.style.display = profileDropdown.style.display === 'block' ? 'none' : 'block';
+            });
+
+            // Close dropdown if clicked outside
+            document.addEventListener('click', function(e) {
+                if (!profileMenuIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+                    profileDropdown.style.display = 'none';
+                }
+            });
+
+            // Initial state: check if there's a hash to show a page,
+            // otherwise, the login page is shown by default CSS.
+            if(window.location.hash && window.location.hash !== '#login') {
+                 loginPage.style.display = 'none';
+                 app.style.display = 'block';
+                 showPage(window.location.hash);
+            }
+
+        });
+    </script>
+</body>
+</html>

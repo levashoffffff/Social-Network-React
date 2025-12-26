@@ -1,0 +1,56 @@
+/* Generic List */
+.item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.item-list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #dddfe2;
+}
+
+.item-list-item:last-child {
+    border-bottom: none;
+}
+
+.item-list-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.item-list-item-info h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.item-list-item-info p {
+    margin: 0;
+    color: #606770;
+    font-size: 14px;
+}
+
+.item-list-item button {
+    margin-left: auto;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e4e6eb;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.item-list-item button:hover {
+    background-color: #d8dbdf;
+}
+
+.page {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
